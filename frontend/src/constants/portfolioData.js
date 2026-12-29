@@ -61,6 +61,28 @@ export const defaultSkills = [
 
 export const defaultProjects = [
   {
+    id: 8,
+    name: "Juicy Chemistry",
+    subtitle: "Organic Skincare & Personal Care E-commerce",
+    tags: ["E-commerce", "UI/UX", "Product Catalog", "Responsive"],
+    desc: "Developed a clean organic skincare e-commerce storefront featuring concern-based navigation, product ratings, ritual collections, and seamless cart interactions.",
+    image: "/juicychemistry.jpg",
+    liveLink: "https://juicychemistry.com/",
+    githubLink: "",
+    likes: 19,
+  },
+  {
+    id: 7,
+    name: "Chique Bags",
+    subtitle: "Luxury Handbags & Accessories Store",
+    tags: ["E-commerce", "UI/UX", "Fashion", "Responsive"],
+    desc: "Crafted a boutique fashion storefront for luxury clutches, potlis, and metal bags with curated style collections, wishlist support, and responsive product grids.",
+    image: "/chiquebags.jpg",
+    liveLink: "https://chiquebags.com/",
+    githubLink: "",
+    likes: 15,
+  },
+  {
     id: 6,
     name: "BoxUp Luxury Gifting",
     subtitle: "Personalized & Corporate Gifting Store",

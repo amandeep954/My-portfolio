@@ -178,6 +178,24 @@ export async function initDB() {
     if (projectRows.length === 0) {
       const initialProjects = [
         {
+          name: "Juicy Chemistry",
+          subtitle: "Organic Skincare & Personal Care E-commerce",
+          tags: JSON.stringify(["E-commerce", "UI/UX", "Product Catalog", "Responsive"]),
+          desc_text: "Developed a clean organic skincare e-commerce storefront featuring concern-based navigation, product ratings, ritual collections, and seamless cart interactions.",
+          image: "/juicychemistry.jpg",
+          live_link: "https://juicychemistry.com/",
+          github_link: "",
+        },
+        {
+          name: "Chique Bags",
+          subtitle: "Luxury Handbags & Accessories Store",
+          tags: JSON.stringify(["E-commerce", "UI/UX", "Fashion", "Responsive"]),
+          desc_text: "Crafted a boutique fashion storefront for luxury clutches, potlis, and metal bags with curated style collections, wishlist support, and responsive product grids.",
+          image: "/chiquebags.jpg",
+          live_link: "https://chiquebags.com/",
+          github_link: "",
+        },
+        {
           name: "BoxUp Luxury Gifting",
           subtitle: "Personalized & Corporate Gifting Store",
           tags: JSON.stringify(["E-commerce", "UI/UX", "Custom Hampers", "Responsive"]),
