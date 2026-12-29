@@ -13,17 +13,18 @@ export const AuthProvider = ({ children }) => {
   const [isAdminDashboardOpen, setIsAdminDashboardOpen] = useState(false);
 
   // Dynamic Portfolio Bio & Asset States (Loaded from MySQL DB)
-  const getSanitizedStorageUrl = (key) => {
+  const getSanitizedStorageUrl = (key, fallback = "") => {
     const val = localStorage.getItem(key) || "";
-    if (val.startsWith("http://") || val.startsWith("https://")) return val;
-    return "";
+    if (val.includes("amazonaws.com")) return fallback;
+    if (val.startsWith("http://") || val.startsWith("https://") || val.startsWith("/")) return val;
+    return fallback;
   };
 
   const [resumeUrl, setResumeUrl] = useState(
     getSanitizedStorageUrl("portfolio_resume_url")
   );
   const [profilePhotoUrl, setProfilePhotoUrl] = useState(
-    getSanitizedStorageUrl("portfolio_profile_photo_url")
+    getSanitizedStorageUrl("portfolio_profile_photo_url", "/profile-photo.jpeg")
   );
   const [locationText, setLocationText] = useState(
     localStorage.getItem("portfolio_location_text") || "Ghaziabad, Uttar Pradesh"
