@@ -1,5 +1,4 @@
 import { getPool } from "../config/db.js";
-import { getS3PresignedUrl } from "../config/s3.js";
 
 function parseTags(tagsField) {
   if (!tagsField) return [];
@@ -16,20 +15,18 @@ export async function getAllProjects(req, res) {
     const pool = getPool();
     const [rows] = await pool.query("SELECT * FROM projects ORDER BY id DESC");
 
-    const projects = await Promise.all(
-      rows.map(async (row) => ({
-        id: row.id,
-        name: row.name,
-        subtitle: row.subtitle,
-        tags: parseTags(row.tags),
-        desc: row.desc_text,
-        image: await getS3PresignedUrl(row.image),
-        liveLink: row.live_link,
-        githubLink: row.github_link,
-        likes: row.likes || 0,
-        createdAt: row.created_at,
-      }))
-    );
+    const projects = rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      subtitle: row.subtitle,
+      tags: parseTags(row.tags),
+      desc: row.desc_text,
+      image: row.image || "",
+      liveLink: row.live_link,
+      githubLink: row.github_link,
+      likes: row.likes || 0,
+      createdAt: row.created_at,
+    }));
 
     return res.json(projects);
   } catch (error) {

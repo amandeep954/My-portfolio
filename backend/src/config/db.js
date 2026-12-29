@@ -9,6 +9,7 @@ const DB_USER = process.env.DB_USER || "root";
 const DB_PASSWORD = process.env.DB_PASSWORD || "";
 const DB_NAME = process.env.DB_NAME || "portfolio_db";
 const DB_PORT = parseInt(process.env.DB_PORT || "3306", 10);
+const DB_SSL = process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : undefined;
 
 let pool;
 
@@ -22,6 +23,7 @@ export async function initDB() {
         password: DB_PASSWORD,
         database: DB_NAME,
         port: DB_PORT,
+        ssl: DB_SSL,
         connectTimeout: 10000,
       });
 
@@ -35,6 +37,7 @@ export async function initDB() {
           user: DB_USER,
           password: DB_PASSWORD,
           port: DB_PORT,
+          ssl: DB_SSL,
           connectTimeout: 10000,
         });
         await rootConnection.query(`CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\`;`);
@@ -51,6 +54,7 @@ export async function initDB() {
       password: DB_PASSWORD,
       database: DB_NAME,
       port: DB_PORT,
+      ssl: DB_SSL,
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0,
@@ -140,9 +144,9 @@ export async function initDB() {
     if (profRows.length === 0) {
       await pool.query(`
         INSERT INTO profile_settings (id, profile_photo, location, email, phone, resume_url)
-        VALUES (1, 'https://amandeep-portfolio-assets.s3.ap-south-1.amazonaws.com/profile/profile-photo.png', 'Ghaziabad, Uttar Pradesh', 'amandeep954h@gmail.com', '+91 9548690146', 'https://amandeep-portfolio-assets.s3.ap-south-1.amazonaws.com/resume/Aman_Deep_Resume.pdf')
+        VALUES (1, '', 'Ghaziabad, Uttar Pradesh', 'amandeep954h@gmail.com', '+91 9548690146', '')
       `);
-      console.log("[MySQL Seed] AWS S3 Cloud profile_settings row created.");
+      console.log("[MySQL Seed] Default profile_settings row created.");
     }
 
     // 4. Seed/Update Admin User

@@ -128,7 +128,7 @@ function AdminDashboardModal({ onProjectsUpdated }) {
 
   if (!isAdminDashboardOpen) return null;
 
-  // ------------ File Upload Handlers (AWS S3 Anti-Duplicate) ------------
+  // ------------ File Upload Handlers ------------
   const handleProjectImageUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -139,7 +139,7 @@ function AdminDashboardModal({ onProjectsUpdated }) {
     try {
       const res = await uploadFileApi(file, "project", projForm.image);
       setProjForm((prev) => ({ ...prev, image: res.fileUrl }));
-      setMsg({ text: "Project image uploaded to S3 successfully!", type: "success" });
+      setMsg({ text: "Project image uploaded successfully!", type: "success" });
     } catch (err) {
       setMsg({ text: err.response?.data?.error || "Image upload failed.", type: "error" });
     } finally {
@@ -158,7 +158,7 @@ function AdminDashboardModal({ onProjectsUpdated }) {
       const res = await uploadFileApi(file, "resume", resumeInput);
       setResumeInput(res.fileUrl);
       updateResumeUrl(res.fileUrl);
-      setMsg({ text: "Resume PDF uploaded & saved to S3!", type: "success" });
+      setMsg({ text: "Resume PDF uploaded & saved!", type: "success" });
     } catch (err) {
       setMsg({ text: err.response?.data?.error || "PDF upload failed.", type: "error" });
     } finally {
@@ -176,7 +176,7 @@ function AdminDashboardModal({ onProjectsUpdated }) {
     try {
       const res = await uploadFileApi(file, "profile", profilePhotoUrl);
       updateProfilePhotoUrl(res.fileUrl);
-      setMsg({ text: "Profile Photo uploaded to S3 & updated live!", type: "success" });
+      setMsg({ text: "Profile Photo uploaded & updated live!", type: "success" });
     } catch (err) {
       setMsg({ text: err.response?.data?.error || "Profile photo upload failed.", type: "error" });
     } finally {
@@ -463,10 +463,10 @@ function AdminDashboardModal({ onProjectsUpdated }) {
                     required
                   />
 
-                  {/* S3 Image File Upload Input */}
+                  {/* Image File Upload Input */}
                   <div className="border border-[var(--border)] bg-[var(--bg)] p-3 sm:p-3.5 rounded-lg flex flex-col gap-2 w-full min-w-0 overflow-hidden">
                     <label className="text-[.7rem] sm:text-[.75rem] font-bold text-coral uppercase tracking-wider">
-                      ☁️ Upload Project Image to AWS S3
+                      ☁️ Upload Project Image
                     </label>
                     <input
                       type="file"
@@ -477,7 +477,7 @@ function AdminDashboardModal({ onProjectsUpdated }) {
                     />
                     {uploadingImg && (
                       <span className="text-[.7rem] text-amber-400 font-semibold animate-pulse">
-                        ⏳ Uploading image file to AWS S3 bucket...
+                        ⏳ Uploading image file...
                       </span>
                     )}
 
@@ -803,15 +803,15 @@ function AdminDashboardModal({ onProjectsUpdated }) {
           {!loading && activeTab === "resume" && (
             <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-4 sm:gap-6 items-start">
               <div className="bg-[var(--bg2)] p-4 sm:p-5 rounded-xl border border-[var(--border)]">
-                <h3 className="text-xs sm:text-sm font-bold text-coral uppercase tracking-wider mb-2">📄 Update Resume PDF (AWS S3)</h3>
+                <h3 className="text-xs sm:text-sm font-bold text-coral uppercase tracking-wider mb-2">📄 Update Resume PDF</h3>
                 <p className="text-xs text-[var(--muted)] mb-3 sm:mb-4 leading-relaxed">
-                  Upload your Resume PDF file directly to AWS S3 bucket.
+                  Upload your Resume PDF file directly to the server.
                 </p>
 
-                {/* S3 PDF Upload Input */}
+                {/* PDF Upload Input */}
                 <div className="border border-[var(--border)] bg-[var(--bg)] p-3 sm:p-4 rounded-lg flex flex-col gap-2.5 mb-2 w-full min-w-0 overflow-hidden">
                   <label className="text-[.7rem] sm:text-[.75rem] font-bold text-coral uppercase tracking-wider">
-                    ☁️ Upload Resume PDF File to S3
+                    ☁️ Upload Resume PDF File
                   </label>
                   <input
                     type="file"
@@ -822,7 +822,7 @@ function AdminDashboardModal({ onProjectsUpdated }) {
                   />
                   {uploadingPdf && (
                     <span className="text-[.7rem] text-amber-400 font-semibold animate-pulse">
-                      ⏳ Uploading Resume PDF to AWS S3 bucket...
+                      ⏳ Uploading Resume PDF...
                     </span>
                   )}
 
@@ -867,10 +867,10 @@ function AdminDashboardModal({ onProjectsUpdated }) {
               {/* Profile Photo Uploader */}
               <div className="bg-[var(--bg2)] p-4 sm:p-5 rounded-xl border border-[var(--border)] space-y-3.5">
                 <h3 className="text-xs sm:text-sm font-bold text-coral uppercase tracking-wider">
-                  🖼️ Profile Photo Manager (AWS S3)
+                  🖼️ Profile Photo Manager
                 </h3>
                 <p className="text-xs text-[var(--muted)] leading-relaxed">
-                  Upload a new profile photo file to AWS S3. It will update the main Hero avatar in real time.
+                  Upload a new profile photo file. It will update the main Hero avatar in real time.
                 </p>
 
                 <div className="flex items-center gap-3.5 bg-[var(--bg)] p-3 rounded-xl border border-[var(--border)]">
@@ -895,7 +895,7 @@ function AdminDashboardModal({ onProjectsUpdated }) {
 
                 <div className="border border-[var(--border)] bg-[var(--bg)] p-3 sm:p-3.5 rounded-lg flex flex-col gap-2">
                   <label className="text-[.7rem] sm:text-[.75rem] font-bold text-coral uppercase tracking-wider">
-                    ☁️ Upload New Profile Photo to S3
+                    ☁️ Upload New Profile Photo
                   </label>
                   <input
                     type="file"
@@ -906,7 +906,7 @@ function AdminDashboardModal({ onProjectsUpdated }) {
                   />
                   {uploadingAvatar && (
                     <span className="text-[.7rem] text-amber-400 font-semibold animate-pulse">
-                      ⏳ Uploading profile photo to AWS S3 bucket...
+                      ⏳ Uploading profile photo...
                     </span>
                   )}
                 </div>

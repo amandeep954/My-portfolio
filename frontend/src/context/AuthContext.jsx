@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [isAdminDashboardOpen, setIsAdminDashboardOpen] = useState(false);
 
-  // Dynamic Portfolio Bio & Asset States (Loaded from AWS RDS / S3)
+  // Dynamic Portfolio Bio & Asset States (Loaded from MySQL DB)
   const getSanitizedStorageUrl = (key) => {
     const val = localStorage.getItem(key) || "";
     if (val.startsWith("http://") || val.startsWith("https://")) return val;

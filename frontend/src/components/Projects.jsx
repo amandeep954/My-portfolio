@@ -54,13 +54,13 @@ function Projects({ projectsList, setProjectsList }) {
         </div>
 
         {loading ? (
-          <div className="text-center py-12 text-muted text-sm">Loading projects from AWS RDS database...</div>
+          <div className="text-center py-12 text-muted text-sm">Loading projects from database...</div>
         ) : error ? (
           <div className="text-center py-12 px-6 bg-[#181b24] border border-amber-500/30 rounded-2xl max-w-lg mx-auto space-y-3 shadow-xl">
             <div className="text-3xl">📡</div>
             <h4 className="text-sm font-bold text-amber-400 uppercase tracking-wider">Backend Server Offline</h4>
             <p className="text-xs text-muted leading-relaxed">
-              Live projects from AWS RDS MySQL database cannot be loaded because the Node.js backend is unreachable on port 5000.
+              Live projects from the MySQL database cannot be loaded because the backend server is currently unreachable.
             </p>
             <div className="pt-2">
               <button

@@ -1,15 +1,19 @@
 import axios from "axios";
 
 const getBackendUrl = () => {
+  const rawEnvUrl = (import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_URL || "").toString().trim();
+
+  if (rawEnvUrl) {
+    const withProtocol = /^https?:\/\//i.test(rawEnvUrl) ? rawEnvUrl : `https://${rawEnvUrl}`;
+    const clean = withProtocol.replace(/\/+$/, "");
+    return clean.endsWith("/api") ? clean : `${clean}/api`;
+  }
+
   if (typeof window !== "undefined" && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
-    // In production, ALWAYS use Nginx reverse proxy on same-origin /api
-    // Eliminates Mixed Content (HTTP inside HTTPS) and Port 5000 blocking
     return `${window.location.origin}/api`;
   }
 
-  let envUrl = (import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_URL || "http://localhost:5000/api").toString().trim();
-  const clean = envUrl.replace(/\/+$/, "");
-  return clean.endsWith("/api") ? clean : `${clean}/api`;
+  return "http://localhost:5000/api";
 };
 
 const BACKEND_URL = getBackendUrl();
@@ -19,7 +23,7 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
-  timeout: 8000,
+  timeout: 25000,
 });
 
 // Interceptor to attach JWT token to admin requests

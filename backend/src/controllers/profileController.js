@@ -1,12 +1,11 @@
 import { getPool } from "../config/db.js";
-import { getS3PresignedUrl } from "../config/s3.js";
 
 const DEFAULT_PROFILE = {
-  profile_photo: "https://amandeep-portfolio-assets.s3.ap-south-1.amazonaws.com/profile/profile-photo.png",
+  profile_photo: "",
   location: "Ghaziabad, Uttar Pradesh",
   email: "amandeep954h@gmail.com",
   phone: "+91 9548690146",
-  resume_url: "https://amandeep-portfolio-assets.s3.ap-south-1.amazonaws.com/resume/Aman_Deep_Resume.pdf",
+  resume_url: "",
 };
 
 export async function getProfileSettings(req, res) {
@@ -15,21 +14,17 @@ export async function getProfileSettings(req, res) {
     const [rows] = await pool.query("SELECT * FROM profile_settings WHERE id = 1");
 
     const row = rows.length > 0 ? rows[0] : DEFAULT_PROFILE;
-    const profile_photo = await getS3PresignedUrl(row.profile_photo || DEFAULT_PROFILE.profile_photo);
-    const resume_url = await getS3PresignedUrl(row.resume_url || DEFAULT_PROFILE.resume_url);
 
     return res.json({
-      profile_photo,
+      profile_photo: row.profile_photo || DEFAULT_PROFILE.profile_photo,
       location: row.location || DEFAULT_PROFILE.location,
       email: row.email || DEFAULT_PROFILE.email,
       phone: row.phone || DEFAULT_PROFILE.phone,
-      resume_url,
+      resume_url: row.resume_url || DEFAULT_PROFILE.resume_url,
     });
   } catch (error) {
     console.error("Error fetching profile settings:", error.message);
-    const profile_photo = await getS3PresignedUrl(DEFAULT_PROFILE.profile_photo);
-    const resume_url = await getS3PresignedUrl(DEFAULT_PROFILE.resume_url);
-    return res.json({ ...DEFAULT_PROFILE, profile_photo, resume_url });
+    return res.json({ ...DEFAULT_PROFILE });
   }
 }
 

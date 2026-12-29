@@ -1,6 +1,6 @@
 import express from "express";
 import multer from "multer";
-import { uploadFileToS3 } from "../controllers/uploadController.js";
+import { uploadFile } from "../controllers/uploadController.js";
 import { verifyAdminToken } from "../middleware/auth.js";
 
 const router = express.Router();
@@ -30,6 +30,6 @@ const upload = multer({
 });
 
 // Reusable POST /api/upload route
-router.post("/", verifyAdminToken, upload.single("file"), uploadFileToS3);
+router.post("/", verifyAdminToken, upload.single("file"), uploadFile);
 
 export default router;
