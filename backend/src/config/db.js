@@ -178,6 +178,15 @@ export async function initDB() {
     if (projectRows.length === 0) {
       const initialProjects = [
         {
+          name: "BoxUp Luxury Gifting",
+          subtitle: "Personalized & Corporate Gifting Store",
+          tags: JSON.stringify(["E-commerce", "UI/UX", "Custom Hampers", "Responsive"]),
+          desc_text: "Built an elegant luxury gifting e-commerce storefront featuring personalized and corporate gift categories, custom hamper flows, and smooth responsive browsing.",
+          image: "/boxupgifting.jpg",
+          live_link: "https://www.boxupgifting.com/",
+          github_link: "",
+        },
+        {
           name: "PackagingBazaar",
           subtitle: "Packaging Products Marketplace",
           tags: JSON.stringify(["React", "Tailwind CSS", "E-commerce", "UI/UX", "Responsive"]),

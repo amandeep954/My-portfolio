@@ -61,6 +61,17 @@ export const defaultSkills = [
 
 export const defaultProjects = [
   {
+    id: 6,
+    name: "BoxUp Luxury Gifting",
+    subtitle: "Personalized & Corporate Gifting Store",
+    tags: ["E-commerce", "UI/UX", "Custom Hampers", "Responsive"],
+    desc: "Built an elegant luxury gifting e-commerce storefront featuring personalized and corporate gift categories, custom hamper flows, and smooth responsive browsing.",
+    image: "/boxupgifting.jpg",
+    liveLink: "https://www.boxupgifting.com/",
+    githubLink: "",
+    likes: 16,
+  },
+  {
     id: 1,
     name: "PackagingBazaar",
     subtitle: "Packaging Products Marketplace",
