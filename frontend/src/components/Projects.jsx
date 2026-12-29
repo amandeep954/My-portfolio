@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { fetchProjects } from "../services/api";
-import { assetUrl } from "../constants/portfolioData";
+import { assetUrl, defaultProjects } from "../constants/portfolioData";
 
 function Projects({ projectsList, setProjectsList }) {
   const [projects, setProjects] = useState([]);
@@ -12,11 +12,13 @@ function Projects({ projectsList, setProjectsList }) {
     setError(null);
     try {
       const data = await fetchProjects();
-      setProjects(data);
-      if (setProjectsList) setProjectsList(data);
+      const finalData = Array.isArray(data) && data.length > 0 ? data : defaultProjects;
+      setProjects(finalData);
+      if (setProjectsList) setProjectsList(finalData);
     } catch (err) {
-      console.error("Error loading projects from DB:", err);
-      setError("Backend server is offline or unreachable. Please start the Node.js backend server.");
+      console.warn("Using static showcase projects:", err.message);
+      setProjects(defaultProjects);
+      if (setProjectsList) setProjectsList(defaultProjects);
     } finally {
       setLoading(false);
     }

@@ -1,5 +1,6 @@
 import React, { createContext, useState, useEffect, useContext } from "react";
 import { loginAdmin, verifyAdminTokenApi, fetchProfileSettingsApi, updateProfileSettingsApi, fetchSkills } from "../services/api";
+import { defaultSkills } from "../constants/portfolioData";
 
 const AuthContext = createContext();
 
@@ -33,19 +34,19 @@ export const AuthProvider = ({ children }) => {
   const [phoneText, setPhoneText] = useState(
     localStorage.getItem("portfolio_phone_text") || "+91 9548690146"
   );
-  const [skillsList, setSkillsList] = useState([]);
+  const [skillsList, setSkillsList] = useState(defaultSkills);
 
   const refreshSkills = async () => {
     try {
       const sks = await fetchSkills();
-      if (Array.isArray(sks)) {
+      if (Array.isArray(sks) && sks.length > 0) {
         setSkillsList(sks);
         setIsBackendConnected(true);
       }
     } catch (err) {
-      console.warn("Could not load skills from backend DB:", err.message);
+      console.warn("Using static showcase skills:", err.message);
       setIsBackendConnected(false);
-      setSkillsList([]);
+      setSkillsList(defaultSkills);
     }
   };
 

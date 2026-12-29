@@ -1,56 +1,11 @@
 services:
-  # Backend API (Node.js + Express + MySQL)
-  - type: web
-    name: portfolio-backend
-    runtime: node
-    plan: free
-    rootDir: backend
-    buildCommand: npm install
-    startCommand: npm start
-    healthCheckPath: /api/health
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: DB_HOST
-        sync: false
-      - key: DB_USER
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: DB_NAME
-        value: portfolio_db
-      - key: DB_PORT
-        value: "3306"
-      - key: DB_SSL
-        value: "true"
-      - key: JWT_SECRET
-        generateValue: true
-      - key: ADMIN_USERNAME
-        value: admin
-      - key: ADMIN_PASSWORD
-        sync: false
-      - key: SMTP_HOST
-        value: smtp.gmail.com
-      - key: SMTP_PORT
-        value: "587"
-      - key: EMAIL_USER
-        sync: false
-      - key: EMAIL_PASS
-        sync: false
-
-  # Frontend (React + Vite Static Site)
+  # 100% Free Static Portfolio Showcase on Render (No DB / No Sleep)
   - type: web
     name: portfolio-frontend
     runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
-    envVars:
-      - key: VITE_BACKEND_URL
-        fromService:
-          type: web
-          name: portfolio-backend
-          property: host
     routes:
       - type: rewrite
         source: /*

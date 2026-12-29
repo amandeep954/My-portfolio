@@ -42,14 +42,14 @@ function Contact() {
         message: "Message sent successfully!",
       });
     } catch (error) {
-      const errorMessage =
-        error.response?.data?.error ||
-        "Failed to send message. Please try again.";
-
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${data.name}`);
+      const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`);
+      window.location.href = `mailto:${emailText || "amandeep954h@gmail.com"}?subject=${subject}&body=${body}`;
+      form.reset();
       setNotification({
         show: true,
-        type: "error",
-        message: errorMessage,
+        type: "success",
+        message: "Opening your email app to send the message!",
       });
     } finally {
       setIsSubmitting(false);
