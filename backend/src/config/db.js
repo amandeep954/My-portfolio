@@ -178,6 +178,15 @@ export async function initDB() {
     if (projectRows.length === 0) {
       const initialProjects = [
         {
+          name: "VRPS Handicrafts",
+          subtitle: "Handcrafted Potli Bags & Jewellery Store",
+          tags: JSON.stringify(["E-commerce", "UI/UX", "Handcrafted Bags", "Responsive"]),
+          desc_text: "Built a luxury handcrafted bags and jewellery storefront featuring suede, raw silk, and beadwork potli collections, ready-stock/pre-order flows, and responsive shopping.",
+          image: "/vrpshandicrafts.jpg",
+          live_link: "https://vrpshandicrafts.in/",
+          github_link: "",
+        },
+        {
           name: "Juicy Chemistry",
           subtitle: "Organic Skincare & Personal Care E-commerce",
           tags: JSON.stringify(["E-commerce", "UI/UX", "Product Catalog", "Responsive"]),
