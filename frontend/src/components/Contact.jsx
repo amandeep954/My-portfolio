@@ -144,7 +144,8 @@ function Contact() {
               {locationText || "Ghaziabad, Uttar Pradesh"}
             </div>
             <a
-              href={resumeUrl}
+              href={resumeUrl || "/Aman Deep - MERN Stack Developer Resume.pdf"}
+              download="Aman_Deep_Resume.pdf"
               target="_blank"
               rel="noreferrer"
               className="c-link flex items-center gap-3 text-muted text-[.88rem] no-underline hover:text-text transition-colors duration-200"

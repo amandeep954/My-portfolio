@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const [resumeUrl, setResumeUrl] = useState(
-    getSanitizedStorageUrl("portfolio_resume_url")
+    getSanitizedStorageUrl("portfolio_resume_url", "/Aman Deep - MERN Stack Developer Resume.pdf")
   );
   const [profilePhotoUrl, setProfilePhotoUrl] = useState(
     getSanitizedStorageUrl("portfolio_profile_photo_url", "/profile-photo.jpeg")
